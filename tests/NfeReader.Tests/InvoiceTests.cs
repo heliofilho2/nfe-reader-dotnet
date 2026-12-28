@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using Xunit;
 
@@ -36,6 +37,23 @@ public class InvoiceTests
         Assert.Contains("protocol", problems[0]);
         Assert.Contains("item 2", problems[1]);
         Assert.Contains("224.00", problems[2]);
+    }
+
+    [Theory]
+    [InlineData("pt-BR")]
+    [InlineData("en-US")]
+    public void Messages_do_not_change_with_the_machine_language(string culture)
+    {
+        var before = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = new CultureInfo(culture);
+        try
+        {
+            Assert.Contains("224.00", Load(Sample("with-problems.xml")).FindProblems().Last());
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = before;
+        }
     }
 
     [Fact]
