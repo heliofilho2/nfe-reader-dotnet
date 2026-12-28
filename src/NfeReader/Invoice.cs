@@ -95,9 +95,9 @@ public sealed record Invoice(
 
         foreach (var item in Items)
             if (Math.Abs(item.Quantity * item.UnitPrice - item.Total) > 0.01m)
-                yield return $"item {item.Number}: quantity x price is {item.Quantity * item.UnitPrice:0.00}, the invoice says {item.Total:0.00}";
+                yield return FormattableString.Invariant($"item {item.Number}: quantity x price is {item.Quantity * item.UnitPrice:0.00}, the invoice says {item.Total:0.00}");
 
         var sum = Items.Sum(i => i.Total);
-        if (sum != Totals.Products) yield return $"items add up to {sum:0.00}, the total says {Totals.Products:0.00}";
+        if (sum != Totals.Products) yield return FormattableString.Invariant($"items add up to {sum:0.00}, the total says {Totals.Products:0.00}");
     }
 }
